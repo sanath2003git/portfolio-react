@@ -1,0 +1,60 @@
+/* =========================================================
+   PORTAL CANVAS — HERO INTERACTIVE EFFECT
+   ========================================================= */
+
+.portal-host {
+  touch-action: pan-y;
+}
+
+.portal-host.portal-drawing {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.portal-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+.portal-hint {
+  margin-top: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-muted);
+  font-family: "Fira Code", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+  user-select: none;
+  pointer-events: none;
+}
+
+.portal-hint-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue-light);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.75);
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .portal-hint {
+    margin-top: 22px;
+    padding: 5px 12px;
+    font-size: 0.66rem;
+  }
+}

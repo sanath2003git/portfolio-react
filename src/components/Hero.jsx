@@ -1,6 +1,10 @@
+import PortalCanvas from "./PortalCanvas";
+
 function Hero() {
   return (
-    <section id="home">
+    <section id="home" className="portal-host">
+      <PortalCanvas />
+
       <div className="hero-content">
 
         <h1>
@@ -19,6 +23,11 @@ function Hero() {
           <a href="/resume.pdf" className="btn-secondary">
             Download Resume
           </a>
+        </div>
+
+        <div className="portal-hint" aria-hidden="true">
+          <span className="portal-hint-dot" />
+          <span>Drag across the hero to open an energy portal</span>
         </div>
 
       </div>
