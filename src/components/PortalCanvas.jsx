@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { createPortalAudioEngine } from "../utils/portalAudio";
 import "./PortalCanvas.css";
 
 const MAX_PORTALS = 4;
@@ -1119,8 +1120,17 @@ function spawnSpark(particles, x, y, vx, vy, life, size, isBright) {
   });
 }
 
-function PortalCanvas() {
+function PortalCanvas({ soundEnabled = true }) {
   const canvasRef = useRef(null);
+  const audioRef = useRef(null);
+  const soundEnabledRef = useRef(soundEnabled);
+
+  useEffect(() => {
+    soundEnabledRef.current = soundEnabled;
+    if (audioRef.current) {
+      audioRef.current.setEnabled(soundEnabled);
+    }
+  }, [soundEnabled]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -1134,6 +1144,11 @@ function PortalCanvas() {
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let reducedMotion = motionQuery.matches;
+
+    const audio = createPortalAudioEngine();
+    audio.setEnabled(soundEnabledRef.current);
+    audio.setReducedMotion(reducedMotion);
+    audioRef.current = audio;
 
     const state = {
       width: host.clientWidth || 1,
@@ -1173,6 +1188,7 @@ function PortalCanvas() {
 
     const handleMotionChange = (e) => {
       reducedMotion = e.matches;
+      audio.setReducedMotion(reducedMotion);
     };
     motionQuery.addEventListener("change", handleMotionChange);
 
@@ -1272,6 +1288,7 @@ function PortalCanvas() {
         nextPortals.push(portal);
       }
       state.portals = nextPortals;
+      audio.updatePortalCount(state.portals.length);
 
       // Update particles
       const nextParticles = [];
@@ -1376,6 +1393,7 @@ function PortalCanvas() {
 
         stroke.engaged = true;
         host.classList.add("portal-drawing");
+        audio.unlock();
         try {
           host.setPointerCapture(e.pointerId);
         } catch {
@@ -1440,6 +1458,12 @@ function PortalCanvas() {
 
       state.portals.push(portal);
 
+      if (!portal.soundPlayed) {
+        portal.soundPlayed = true;
+        audio.playPortalOpen(portal.avgRadius / 90);
+      }
+      audio.updatePortalCount(state.portals.length);
+
       // Burst of initial opening sparks along the stroke
       if (!reducedMotion) {
         const burstCount = 24;
@@ -1476,6 +1500,8 @@ function PortalCanvas() {
 
     return () => {
       host.classList.remove("portal-drawing");
+      audio.dispose();
+      audioRef.current = null;
       if (state.rafId !== null) {
         cancelAnimationFrame(state.rafId);
       }

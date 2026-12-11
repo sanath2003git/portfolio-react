@@ -21,8 +21,16 @@
   display: block;
 }
 
-.portal-hint {
+.portal-controls {
   margin-top: 28px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.portal-hint {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -51,9 +59,65 @@
   flex-shrink: 0;
 }
 
+.portal-sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-muted);
+  font-family: "Fira Code", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color var(--transition),
+    border-color var(--transition),
+    background var(--transition),
+    box-shadow var(--transition);
+}
+
+.portal-sound-toggle.active {
+  color: var(--text-secondary);
+  border-color: rgba(59, 130, 246, 0.28);
+}
+
+.portal-sound-toggle:hover {
+  color: var(--text-primary);
+  border-color: var(--border-blue);
+  background: rgba(13, 110, 253, 0.1);
+}
+
+.portal-sound-toggle:focus-visible {
+  outline: 2px solid var(--blue-light);
+  outline-offset: 2px;
+}
+
+.portal-sound-icon {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  transition: color var(--transition);
+}
+
+.portal-sound-toggle.active .portal-sound-icon {
+  color: var(--blue-light);
+}
+
 @media (max-width: 480px) {
-  .portal-hint {
+  .portal-controls {
     margin-top: 22px;
+    gap: 8px;
+  }
+
+  .portal-hint,
+  .portal-sound-toggle {
     padding: 5px 12px;
     font-size: 0.66rem;
   }

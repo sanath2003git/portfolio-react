@@ -1,9 +1,13 @@
+import { useState } from "react";
+import { FaVolumeMute, FaVolumeUp } from "react-icons/fa";
 import PortalCanvas from "./PortalCanvas";
 
 function Hero() {
+  const [soundEnabled, setSoundEnabled] = useState(true);
+
   return (
     <section id="home" className="portal-host">
-      <PortalCanvas />
+      <PortalCanvas soundEnabled={soundEnabled} />
 
       <div className="hero-content">
 
@@ -25,9 +29,26 @@ function Hero() {
           </a>
         </div>
 
-        <div className="portal-hint" aria-hidden="true">
-          <span className="portal-hint-dot" />
-          <span>Drag across the hero to open an energy portal</span>
+        <div className="portal-controls">
+
+          <button
+            type="button"
+            className={`portal-sound-toggle ${soundEnabled ? "active" : ""}`}
+            onClick={() => setSoundEnabled((prev) => !prev)}
+            aria-pressed={soundEnabled}
+            aria-label={
+              soundEnabled
+                ? "Mute portal sound effects"
+                : "Enable portal sound effects"
+            }
+          >
+            {soundEnabled ? (
+              <FaVolumeUp className="portal-sound-icon" aria-hidden="true" />
+            ) : (
+              <FaVolumeMute className="portal-sound-icon" aria-hidden="true" />
+            )}
+            <span>{soundEnabled ? "Sound: ON" : "Sound: OFF"}</span>
+          </button>
         </div>
 
       </div>
